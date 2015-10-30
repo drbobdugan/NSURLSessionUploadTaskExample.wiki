@@ -15,12 +15,12 @@ Once the `Start Upload` button is pressed the upload task runs in the applicatio
 
 While application is in background and suspended (e.g. press the home button and swipe to another application) -> iOS moves the upload task to a separate process from the application, this process will continue to execute the upload.  While application is suspended `NSURLSessionTaskDelegate -> URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:` will no longer be called so any upload progress mechanism you put in place in this method **will not work** (for example `NSLog()` outputs to the console).  If however the application is moved from the background state -> foreground state during the download then this method will again be called periodically.
 
-To get feedback about the download you can use a network proxy via OSX terminal window command `rvictl -s [your ios device UDID]` and Wireshark (on network device rvi0) to watch network traffic you can see the upload is occurring.  I told Wireshark to filter only traffic between the phone, the ip address of the server I was uploading the document to, and the port the server was listening on:
+To get feedback about the download you can use a network proxy via OSX terminal window command `rvictl -s [your ios device UDID]` and Wireshark (on network device rvi0) to watch network traffic you can see the upload is occurring.  Tell Wireshark to filter only traffic between the phone, the ip address of the server you are uploading the document to, and the port the server is listening on:
 <img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionUploadTaskExample/Wireshark.png"/>
 
-When I saw the HTTP Response (200) and fin,ack (from the upload task running on the ios device) appear in the Wireshark capture I knew that the upload was complete.
+When you see the HTTP Response (200) and fin,ack (from the upload task running on the ios device) appear in the Wireshark capture the upload is complete.
 
-Once the upload has completed, your application will be moved from the suspended state to actively running in the background.  There were several delegate methods that will be invoked your application while your application is still in the background (in this order):
+Once the upload is complete, your application will be moved from the suspended state to actively running in the background.  There are several delegate methods that will be invoked while the application is still in the background (in this order):
 
 - via `NSURLSessionTaskDelegate -> URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:` some calls to this method that were not processed before application went into the background may be called
 - via `NSURLSessionTaskDelegate: -> URLSession:dataTask:didReceiveData:`
@@ -39,7 +39,7 @@ You should see final output that looks something like this:
 2015-10-30 10:28:46.728 NSURLSessionUploadTaskExample[530:143531] State: Background, BackgroundTimeRemaining: 29.764106
 2015-10-30 10:28:46.729 NSURLSessionUploadTaskExample[530:143531] -[ViewController URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:] bytesSent = 6784, totalBytesSent: 3067856, totalBytesExpectedToSend: 11660088, progress 26.311, time (s): 15.6
 2015-10-30 10:28:46.731 NSURLSessionUploadTaskExample[530:143531] State: Background, BackgroundTimeRemaining: 29.760846
-2015-10-30 10:28:46.732 NSURLSessionUploadTaskExample[530:143530] -[ViewController URLSession:dataTask:didReceiveData:]: <html><head><title>POST RESPONSE</title></head><body><p>The file was uploaded.</p></body></html>
+2015-10-30 10:28:46.732 NSURLSessionUploadTaskExample[530:143530] -[ViewController URLSession:dataTask:didReceiveData:]: `<html><head><title>POST RESPONSE</title></head><body><p>The file was uploaded.</p></body></html>`
 2015-10-30 10:28:46.734 NSURLSessionUploadTaskExample[530:143530] State: Background, BackgroundTimeRemaining: 29.757716
 2015-10-30 10:28:46.735 NSURLSessionUploadTaskExample[530:143531] -[ViewController URLSession:task:didCompleteWithError:] succeeded with response: <NSHTTPURLResponse: 0x1565c170> { URL: http://10.157.239.129:42000/ } { status code: 200, headers {
     "Content-Length" = 96;
