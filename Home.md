@@ -18,32 +18,37 @@ While application is in background and suspended (e.g. press the home button and
 To get feedback about the download you can use a network proxy via OSX terminal window command `rvictl -s [your ios device UDID]` and Wireshark (on network device rvi0) to watch network traffic you can see the upload is occurring.  I told Wireshark to filter only traffic between the phone, the ip address of the server I was uploading the document to, and the port the server was listening on:
 <img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionUploadTaskExample/Wireshark.png"/>
 
-When I saw the HTTP Response (200) and fin,ack appear in the Wireshark capture I knew that the download was complete.
+When I saw the HTTP Response (200) and fin,ack (from the upload task running on the ios device) appear in the Wireshark capture I knew that the upload was complete.
 
-Once the download has completed, your application will be moved from the suspended state to actively running in the background.  There were several delegate methods that will be invoked your application while your application is still in the background (in this order):
-- via `UIApplicationDelegate -> handleEventsForBackgroundURLSession` in AppDelegate which triggers the invocation of a `completionHandler()` method
-- via 'NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:'
+Once the upload has completed, your application will be moved from the suspended state to actively running in the background.  There were several delegate methods that will be invoked your application while your application is still in the background (in this order):
+
+- via `NSURLSessionTaskDelegate -> URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:` some calls to this method that were not processed before application went into the background may be called
+- via `NSURLSessionTaskDelegate: -> URLSession:dataTask:didReceiveData:`
 - via `NSURLSessionTaskDelegate -> NSURLSession:task:didCompleteWithError:`
 - via `NSURLSessionDelegate -> :URLSessionDidFinishEventsForBackgroundURLSession:`
 - iOS gives the application 30 seconds TOTAL to handle end of download in the background before suspending the application
 
-If the download completes while the application is in the foreground only the following methods will be called (in this order):
-- via `NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:`
+If the upload completes while the application is in the foreground only the following methods will be called (in this order):
+- via `URLSession:dataTask:didReceiveData: -> URLSession:dataTask:didReceiveData:`
 - via `NSURLSessionTaskDelegate -> NSURLSession:task:didCompleteWithError:`
 
-It is important to COPY the file you have downloaded from the download task cache `/Library/Caches/com.apple.nsurlsessiond/Downloads/[id]/CFNetworkDownload_...tmp` to a permanent location.  If you do not do this in `NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:` then the file will be lost.  You can accomplish this with code like this (which moves the file from the download task Cache to the Documents directory):
+You should see final output that looks something like this:
 <pre>
-   // Prepare destination URL string
-    NSArray *parts = [_URL.text componentsSeparatedByString:@"/"];
-    NSString *filename = [parts lastObject];
-    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
-    NSString *basePath = paths.firstObject;
-    NSURL *destinationURL = [[NSURL alloc] initWithString:[NSString stringWithFormat:@"file:///private/%@/%@", basePath, filename]];
-    
-    // Move file from downloadTask cache to destinationURL
-    NSError *error;
-    if ([[NSFileManager defaultManager] moveItemAtURL:sourceURL toURL:destinationURL error:&error])
-    {
-        NSLog(@"Error during file move to Documents folder... %@",[error localizedDescription]);
-    }
+   2015-10-30 10:28:46.724 NSURLSessionUploadTaskExample[530:143531] State: Background, BackgroundTimeRemaining: 29.767575
+2015-10-30 10:28:46.725 NSURLSessionUploadTaskExample[530:143531] -[ViewController URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:] bytesSent = 6784, totalBytesSent: 3061072, totalBytesExpectedToSend: 11660088, progress 26.253, time (s): 15.6
+2015-10-30 10:28:46.728 NSURLSessionUploadTaskExample[530:143531] State: Background, BackgroundTimeRemaining: 29.764106
+2015-10-30 10:28:46.729 NSURLSessionUploadTaskExample[530:143531] -[ViewController URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:] bytesSent = 6784, totalBytesSent: 3067856, totalBytesExpectedToSend: 11660088, progress 26.311, time (s): 15.6
+2015-10-30 10:28:46.731 NSURLSessionUploadTaskExample[530:143531] State: Background, BackgroundTimeRemaining: 29.760846
+2015-10-30 10:28:46.732 NSURLSessionUploadTaskExample[530:143530] -[ViewController URLSession:dataTask:didReceiveData:]: <html><head><title>POST RESPONSE</title></head><body><p>The file was uploaded.</p></body></html>
+2015-10-30 10:28:46.734 NSURLSessionUploadTaskExample[530:143530] State: Background, BackgroundTimeRemaining: 29.757716
+2015-10-30 10:28:46.735 NSURLSessionUploadTaskExample[530:143531] -[ViewController URLSession:task:didCompleteWithError:] succeeded with response: <NSHTTPURLResponse: 0x1565c170> { URL: http://10.157.239.129:42000/ } { status code: 200, headers {
+    "Content-Length" = 96;
+    "Content-Type" = "text/html";
+    Date = "Fri, 30 Oct 2015 14:28:45 GMT";
+    Server = "BaseHTTP/0.3 Python/2.7.10";
+} }
+2015-10-30 10:28:46.738 NSURLSessionUploadTaskExample[530:143531] State: Background, BackgroundTimeRemaining: 29.754175
+2015-10-30 10:28:46.739 NSURLSessionUploadTaskExample[530:143531] -[ViewController URLSessionDidFinishEventsForBackgroundURLSession:]
+2015-10-30 10:28:46.741 NSURLSessionUploadTaskExample[530:143531] State: Background, BackgroundTimeRemaining: 29.750994
+
 </pre>
