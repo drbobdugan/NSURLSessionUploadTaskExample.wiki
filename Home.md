@@ -1,6 +1,26 @@
 ## NSURLSessionUploadTaskExample
 
-A minimized project that demonstrates how use NSURLSessionUploadTask.  The project can be run from xcode (lots of good debugging feedback) or standalone. After downloading, building, and running the project you will see a simple UI:
+A minimized project that demonstrates how use NSURLSessionUploadTask.  The project has two major pieces:
+- a python webserver program `postserver.py` that you will run on a machine accessible to your iOS device.  NOTE: You must edit the postserver.py program and modify the `SERVERID` and `PORT` variables to configure them for the machine you are running the program on.  DO NOT USE localhost or 127.0.0.1 as as the SERVERID... instead use the name of the machine (e.g. `bowsprit`) or the IP address of the machine (e.g. `10.157.239.129`).  Once editing is complete run the program like this:
+<pre>
+python postserver.py
+
+Thu Oct 29 15:48:51 2015 Server STARTS on port 42000
+Host: 10.157.239.129:42000
+Accept-Encoding: gzip, deflate
+Content-Type: application/octet-stream
+Content-Length: 11660088
+Accept-Language: en-us
+Accept: */*
+Connection: keep-alive
+User-Agent: NSURLSessionUploadTaskExample/1 CFNetwork/711.5.6 Darwin/14.0.0
+
+Start read of: 11660088  bytes...
+End of read...
+10.157.239.121 - - [29/Oct/2015 15:49:33] "POST / HTTP/1.1" 200 -
+</pre>
+
+ The project can be run from xcode (lots of good debugging feedback) or standalone. After downloading, building, and running the project you will see a simple UI:
 
 <img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionUploadTaskExample/NSURLSessionUploadTaskScreenshot.png" height=500/>
 
