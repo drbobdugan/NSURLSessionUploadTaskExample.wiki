@@ -14,13 +14,11 @@ Accept-Language: en-us
 Accept: */*
 Connection: keep-alive
 User-Agent: NSURLSessionUploadTaskExample/1 CFNetwork/711.5.6 Darwin/14.0.0
-
 START read of: 11660088  bytes.
 END read.
 10.157.239.121 - - [30/Oct/2015 12:15:21] "POST / HTTP/1.1" 200 -
 </pre>
-
- The project can be run from xcode (lots of good debugging feedback) or standalone. After downloading, building, and running the project you will see a simple UI:
+- an xcode project can be run from xcode (lots of good debugging feedback) or after deployed to and iOS device, standalone. After downloading, building, deploying, and running the project you will see a simple UI:
 
 <img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionUploadTaskExample/NSURLSessionUploadTaskScreenshot.png" height=500/>
 
