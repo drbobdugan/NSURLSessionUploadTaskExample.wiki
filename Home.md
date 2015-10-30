@@ -1,7 +1,10 @@
 ## NSURLSessionUploadTaskExample
 
 A minimized project that demonstrates how use NSURLSessionUploadTask.  The project has two major pieces:
-- a python webserver program `postserver.py` that you will run on a machine accessible to your iOS device.  NOTE: You must edit the postserver.py program and modify the `SERVERID` and `PORT` variables to configure them for the machine you are running the program on.  DO NOT USE `localhost` or `127.0.0.1` as the `SERVERID` instead use the name of the machine (e.g. `bowsprit`) or the IP address of the machine (e.g. `10.157.239.129`).  Once editing is complete run the program like this:
+- a python webserver program run on a host accessible to your iOS device
+- an xcode project that will be deployed and run on your iOS device
+
+The webserver program `postserver.py` should be run on a machine accessible to your iOS device.  The program will accept upload requests from your iOS device.  **NOTE:** You must edit the postserver.py program and modify the `SERVERID` and `PORT` variables to configure them for the machine you are running the program on.  DO NOT USE `localhost` or `127.0.0.1` as the `SERVERID` instead use the name of the machine (e.g. `bowsprit`) or the IP address of the machine (e.g. `10.157.239.129`).  A run of the program looks like this (after receiving an upload request from your iOS device):
 <pre>
 bdugan$ python pushserver.py 
 Fri Oct 30 12:15:06 2015 Server STARTS with id: bowsprit port: 42000.  Use <ctrl-c> to stop.
@@ -18,7 +21,8 @@ START read of: 11660088  bytes.
 END read.
 10.157.239.121 - - [30/Oct/2015 12:15:21] "POST / HTTP/1.1" 200 -
 </pre>
-- an xcode project can be run from xcode (lots of good debugging feedback) or standalone after deployed to an iOS device. After downloading, building, deploying, and running the project you will see a simple UI:
+
+The xcode project should be imported into xcode and can be run from xcode (lots of good debugging feedback) or standalone after deployed to an iOS device. After downloading, building, deploying, and running the project you will see a simple UI:
 
 <img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionUploadTaskExample/NSURLSessionUploadTaskScreenshot.png" height=500/>
 
