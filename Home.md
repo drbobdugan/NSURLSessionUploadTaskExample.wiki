@@ -39,7 +39,7 @@ You should see final output that looks something like this:
 2015-10-30 10:28:46.728 NSURLSessionUploadTaskExample[530:143531] State: Background, BackgroundTimeRemaining: 29.764106
 2015-10-30 10:28:46.729 NSURLSessionUploadTaskExample[530:143531] -[ViewController URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:] bytesSent = 6784, totalBytesSent: 3067856, totalBytesExpectedToSend: 11660088, progress 26.311, time (s): 15.6
 2015-10-30 10:28:46.731 NSURLSessionUploadTaskExample[530:143531] State: Background, BackgroundTimeRemaining: 29.760846
-2015-10-30 10:28:46.732 NSURLSessionUploadTaskExample[530:143530] -[ViewController URLSession:dataTask:didReceiveData:]: \<html\>\<head\>\<title\>POST RESPONSE</title></head><body><p>The file was uploaded.</p></body></html>`
+2015-10-30 10:28:46.732 NSURLSessionUploadTaskExample[530:143530] -[ViewController URLSession:dataTask:didReceiveData:]: &lthtml\>\&lthead\>\&lttitle\>POST RESPONSE&lt/title>&lt/head>&ltbody>&ltp>The file was uploaded.&lt/p>&lt/body>&lt/html>`
 2015-10-30 10:28:46.734 NSURLSessionUploadTaskExample[530:143530] State: Background, BackgroundTimeRemaining: 29.757716
 2015-10-30 10:28:46.735 NSURLSessionUploadTaskExample[530:143531] -[ViewController URLSession:task:didCompleteWithError:] succeeded with response: <NSHTTPURLResponse: 0x1565c170> { URL: http://10.157.239.129:42000/ } { status code: 200, headers {
     "Content-Length" = 96;
