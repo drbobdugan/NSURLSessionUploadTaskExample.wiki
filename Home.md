@@ -18,7 +18,7 @@ START read of: 11660088  bytes.
 END read.
 10.157.239.121 - - [30/Oct/2015 12:15:21] "POST / HTTP/1.1" 200 -
 </pre>
-- an xcode project can be run from xcode (lots of good debugging feedback) or after deployed to and iOS device, standalone. After downloading, building, deploying, and running the project you will see a simple UI:
+- an xcode project can be run from xcode (lots of good debugging feedback) or standalone after deployed to an iOS device. After downloading, building, deploying, and running the project you will see a simple UI:
 
 <img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionUploadTaskExample/NSURLSessionUploadTaskScreenshot.png" height=500/>
 
